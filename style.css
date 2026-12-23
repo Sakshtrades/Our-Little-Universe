@@ -1,1 +1,781 @@
+/* ==========================
+   OUR LITTLE UNIVERSE
+   MIDNIGHT ROMANCE THEME
+========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #070713;
+    color: white;
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
+
+/* STAR CANVAS */
+
+#starCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* NEBULA */
+
+.nebula {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.22;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.nebula-one {
+    background: #792d91;
+    top: -120px;
+    left: -120px;
+    animation: nebulaMove 12s infinite alternate;
+}
+
+.nebula-two {
+    background: #9b285f;
+    bottom: -150px;
+    right: -100px;
+    animation: nebulaMove 15s infinite alternate-reverse;
+}
+
+@keyframes nebulaMove {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(80px, 50px);
+    }
+}
+
+
+
+.music-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    background: rgba(40, 15, 40, 0.85);
+    color: #ff9bd5;
+    border: 1px solid #ff8acb;
+    border-radius: 30px;
+    padding: 10px 16px;
+    box-shadow: 0 0 15px #ff69b455;
+    cursor: pointer;
+}
+
+/* WELCOME SCREEN */
+
+.welcome-screen {
+    position: relative;
+    z-index: 2;
+
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+    text-align: center;
+
+    transition: opacity 1.2s ease,
+                transform 1.2s ease;
+}
+
+.universe-label {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #c9a6df;
+    margin-bottom: 35px;
+
+    animation: fadeIn 2s ease;
+}
+
+/* HEART */
+
+.heart-container {
+    position: relative;
+    width: 110px;
+    height: 110px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 25px;
+    animation: fadeIn 2s ease;
+}
+
+.heart {
+    color: #ff8fc5;
+    font-size: 75px;
+
+    text-shadow:
+        0 0 15px #ff5eac,
+        0 0 35px #d82b8b,
+        0 0 60px #a51b78;
+
+    animation: heartbeat 2s infinite;
+}
+
+.heart-glow {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    background: #ed328b;
+    filter: blur(45px);
+    opacity: 0.45;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.16);
+    }
+}
+
+/* TITLE */
+
+.main-title {
+    font-size: clamp(32px, 9vw, 48px);
+    font-weight: normal;
+
+    color: #f8dcec;
+
+    text-shadow:
+        0 0 15px #c76da9,
+        0 0 35px #853b91;
+
+    animation: fadeIn 2.5s ease;
+}
+
+.couple-names {
+    margin-top: 18px;
+    font-size: 23px;
+    color: #f6a9ce;
+    letter-spacing: 3px;
+    animation: fadeIn 3s ease;
+}
+
+.couple-names span {
+    color: #ffffff;
+    padding: 0 8px;
+}
+
+/* MESSAGE */
+
+.welcome-message {
+    max-width: 310px;
+    margin-top: 25px;
+
+    color: #c8bdd8;
+    font-size: 15px;
+    line-height: 1.9;
+
+    animation: fadeIn 3.5s ease;
+}
+
+/* ENTER BUTTON */
+
+.enter-button {
+    margin-top: 40px;
+    padding: 16px 28px;
+
+    background: rgba(179, 80, 145, 0.12);
+
+    border: 1px solid #d47ab5;
+    border-radius: 50px;
+
+    color: #ffe3f3;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+
+    box-shadow: 0 0 20px rgba(226, 83, 166, 0.25);
+
+    cursor: pointer;
+
+    animation: buttonGlow 2.5s infinite alternate;
+
+    transition: transform 0.3s ease,
+                background 0.3s ease;
+}
+
+.enter-button span {
+    margin-left: 8px;
+}
+
+.enter-button:active {
+    transform: scale(0.94);
+    background: rgba(220, 80, 160, 0.35);
+}
+
+@keyframes buttonGlow {
+    from {
+        box-shadow: 0 0 10px #70295d;
+    }
+
+    to {
+        box-shadow: 0 0 30px #cf559c;
+    }
+}
+
+/* FOOTER */
+
+.bottom-text {
+    position: absolute;
+    bottom: 28px;
+
+    color: #796b8c;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* SHOOTING STARS */
+
+.shooting-stars {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.shooting-star {
+    position: absolute;
+    width: 100px;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #fff,
+        transparent
+    );
+
+    transform: rotate(-35deg);
+    animation: shoot 2s linear forwards;
+}
+
+@keyframes shoot {
+    from {
+        transform: translate(0, 0) rotate(-35deg);
+        opacity: 1;
+    }
+
+    to {
+        transform: translate(-250px, 250px) rotate(-35deg);
+        opacity: 0;
+    }
+}
+
+/* NEXT SCREEN */
+
+.next-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #080714;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 1.5s ease;
+}
+
+.next-screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.next-content {
+    text-align: center;
+    padding: 25px;
+}
+
+.next-content h2 {
+    color: #f5c7df;
+    font-size: 32px;
+    font-weight: normal;
+    margin: 25px 0;
+}
+
+.next-content p {
+    color: #c9b8d8;
+    line-height: 2;
+}
+
+.next-message {
+    margin-top: 15px;
+    color: #f0a7cf !important;
+}
+
+.small-star {
+    color: #f8c7e7;
+    font-size: 40px;
+}
+
+/* TRANSITION */
+
+.welcome-screen.hide {
+    opacity: 0;
+    transform: scale(1.1);
+    pointer-events: none;
+}
+
+/* FADE IN */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================
+   MOBILE RESPONSIVE FIX
+   OUR LITTLE UNIVERSE
+========================== */
+
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow-x: hidden;
+}
+
+/* WELCOME SCREEN */
+
+.welcome-screen {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 75px 20px 65px;
+
+    justify-content: center;
+    align-items: center;
+}
+
+/* TITLE */
+
+.main-title {
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(29px, 8vw, 48px);
+    overflow-wrap: break-word;
+}
+
+/* LABEL */
+
+.universe-label {
+    max-width: 100%;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* MESSAGE */
+
+.welcome-message {
+    width: 100%;
+    max-width: 310px;
+}
+
+/* COUPLE NAMES */
+
+.couple-names {
+    max-width: 100%;
+    font-size: clamp(19px, 5vw, 23px);
+}
+
+/* ENTER BUTTON */
+
+.enter-button {
+    max-width: 100%;
+    white-space: normal;
+}
+
+/* MUSIC BUTTON */
+
+.music-toggle {
+    top: 15px;
+    right: 15px;
+    padding: 9px 14px;
+    z-index: 9999;
+}
+
+/* FOOTER */
+
+.bottom-text {
+    bottom: 18px;
+    left: 10px;
+    right: 10px;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+/* NEXT SCREEN */
+
+.next-content {
+    width: 100%;
+    padding: 25px 20px;
+}
+
+.next-content h2 {
+    font-size: clamp(25px, 7vw, 32px);
+}
+
+/* SMALL HEIGHT SCREENS */
+
+@media (max-height: 650px) {
+    .welcome-screen {
+        justify-content: flex-start;
+        padding-top: 75px;
+        padding-bottom: 65px;
+    }
+
+    .universe-label {
+        margin-bottom: 18px;
+    }
+
+    .heart-container {
+        margin-bottom: 12px;
+        transform: scale(0.85);
+    }
+
+    .couple-names {
+        margin-top: 12px;
+    }
+
+    .welcome-message {
+        margin-top: 15px;
+    }
+
+    .enter-button {
+        margin-top: 22px;
+    }
+}
+
+/* ==========================
+   GALAXY BACKGROUND
+   OUR LITTLE UNIVERSE
+========================== */
+
+/* Let the stars canvas show through */
+.next-screen {
+    background: rgba(8, 7, 20, 0.35);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Subtle galaxy glow */
+.next-screen::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 20% 25%,
+            rgba(145, 55, 190, 0.16), transparent 40%),
+        radial-gradient(ellipse at 80% 65%,
+            rgba(255, 75, 160, 0.12), transparent 38%),
+        radial-gradient(ellipse at 50% 90%,
+            rgba(55, 80, 190, 0.13), transparent 40%);
+    filter: blur(25px);
+    animation: galaxyGlow 9s ease-in-out infinite alternate;
+}
+
+/* Tiny stars */
+.next-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 10% 15%, #fff, transparent),
+        radial-gradient(2px 2px at 25% 70%, #ffd6f4, transparent),
+        radial-gradient(1.5px 1.5px at 75% 20%, #fff, transparent),
+        radial-gradient(2px 2px at 88% 55%, #ffb8e8, transparent),
+        radial-gradient(1.5px 1.5px at 55% 85%, #fff, transparent),
+        radial-gradient(2px 2px at 42% 35%, #e8baff, transparent),
+        radial-gradient(1px 1px at 15% 90%, #fff, transparent),
+        radial-gradient(2px 2px at 92% 88%, #fff, transparent);
+    background-size: 100% 100%;
+    animation: starTwinkle 4s ease-in-out infinite alternate;
+}
+
+/* Keep content above background */
+.next-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Galaxy animations */
+@keyframes galaxyGlow {
+    from {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+    to {
+        transform: scale(1.12);
+        opacity: 1;
+    }
+}
+
+@keyframes starTwinkle {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+/* ==========================
+   RESTORE SHINY HEART
+========================== */
+
+.shiny-heart {
+    display: inline-block;
+    transform-origin: center;
+    filter:
+        drop-shadow(0 0 5px #ff69b4)
+        drop-shadow(0 0 12px #ff1493)
+        drop-shadow(0 0 20px #ff69b4);
+    animation: shinyHeart 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes shinyHeart {
+    from {
+        transform: scale(1);
+        filter:
+            drop-shadow(0 0 5px #ff69b4)
+            drop-shadow(0 0 10px #ff1493);
+    }
+    to {
+        transform: scale(1.18);
+        filter:
+            drop-shadow(0 0 10px #ff69b4)
+            drop-shadow(0 0 22px #ff1493)
+            drop-shadow(0 0 30px #ff69b4);
+    }
+}
+
+/* SCREEN TRANSITION FIX */
+
+.welcome-screen {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.welcome-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.next-screen {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.next-screen.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* THIRD SCREEN - DASHBOARD */
+
+.dashboard-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 85px 20px 30px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    background: rgba(8, 7, 20, 0.35);
+    transition: opacity 1s ease, visibility 1s ease;
+    -webkit-overflow-scrolling: touch;
+}
+
+.dashboard-screen.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* HIDE WELCOME SCREEN WHEN MOVING TO DASHBOARD */
+
+.next-screen.hide-screen {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* DASHBOARD LAYOUT */
+
+.dashboard {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.dashboard-header {
+    margin-bottom: 30px;
+}
+
+.dashboard-label {
+    color: #e8a6d2;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.dashboard-header h1 {
+    color: #ffd1ed;
+    font-size: clamp(29px, 8vw, 42px);
+    margin-top: 18px;
+    line-height: 1.3;
+}
+
+.dashboard-header p {
+    color: #d8bfd7;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+.love-counter {
+    padding: 25px 15px;
+    margin: 25px 0 35px;
+    border: 1px solid rgba(255,150,215,0.35);
+    border-radius: 20px;
+    background: rgba(255,255,255,0.045);
+}
+
+.love-counter h2,
+.dashboard-heading h2 {
+    color: #ffd1ed;
+    font-size: 22px;
+}
+
+.love-counter p,
+.dashboard-heading p {
+    color: #cdbbd2;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+#relationshipCounter {
+    color: #ff9ed6;
+    margin-top: 18px;
+    font-size: 17px;
+}
+
+.dashboard-heading {
+    margin-bottom: 22px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.universe-card {
+    min-width: 0;
+    min-height: 145px;
+    padding: 18px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+
+    text-decoration: none;
+    border: 1px solid rgba(255,145,210,0.25);
+    border-radius: 18px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(120,55,135,0.20),
+        rgba(35,20,60,0.55)
+    );
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.universe-card span {
+    font-size: 30px;
+}
+
+.universe-card h3 {
+    color: #ffc4e7;
+    font-size: 16px;
+    font-weight: normal;
+}
+
+.universe-card p {
+    color: #c8b5d1;
+    font-size: 12px;
+}
+
+.dashboard-footer {
+    color: #e8a5d0;
+    font-size: 13px;
+    margin-top: 30px;
+    padding-bottom: 20px;
+}
+
+
+
 
